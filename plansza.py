@@ -79,7 +79,8 @@ class Plansza:
         ## zwraca kamienie połączone z tym na (rzad, kolumna) i ich oddechy
         kolor = self.plansza[rzad][kolumna]
         kamienie = [(rzad, kolumna)]
-        oddechy = []
+        widziane = {(rzad, kolumna)}
+        oddechy = set()
 
         i = 0
         while i < len(kamienie):
@@ -87,12 +88,13 @@ class Plansza:
             i += 1
 
             for nr, nk in ((r - 1, k), (r + 1, k), (r, k - 1), (r, k + 1)):
-                if self.plansza[nr][nk] == Tile.EMPTY and (nr, nk) not in oddechy:
-                    oddechy.append((nr, nk))
-                elif self.plansza[nr][nk] == kolor and (nr, nk) not in kamienie:
+                if self.plansza[nr][nk] == Tile.EMPTY:
+                    oddechy.add((nr, nk))
+                elif self.plansza[nr][nk] == kolor and (nr, nk) not in widziane:
                     kamienie.append((nr, nk))
+                    widziane.add((nr, nk))
 
-        return kamienie, oddechy
+        return kamienie, list(oddechy)
 
     def postaw(self, rzad, kolumna, czy_czarny):
         if self.plansza[rzad][kolumna] != Tile.EMPTY:
@@ -132,7 +134,8 @@ class Plansza:
         punkty_czarne = 0
         punkty_biale = komi
         wynik = copy.deepcopy(self.plansza)
-        sprawdzone = []
+        martwe = set(martwe)  # zbiory zamiast list: sprawdzanie "in" jest od razu, a nie po całej liście
+        sprawdzone = set()
 
         for rzad in range(1, self.rozmiar + 1):
             for kolumna in range(1, self.rozmiar + 1):
@@ -150,6 +153,7 @@ class Plansza:
 
                 ## szukamy całego obszaru i sprawdzamy jakie kolory są dookoła
                 obszar = [(rzad, kolumna)]
+                w_obszarze = {(rzad, kolumna)}
                 kolory = []
                 i = 0
                 while i < len(obszar):
@@ -165,10 +169,11 @@ class Plansza:
                         if t in (Tile.BLACK, Tile.WHITE) and (nr, nk) not in martwe:
                             if t not in kolory:
                                 kolory.append(t)
-                        elif (nr, nk) not in obszar:
+                        elif (nr, nk) not in w_obszarze:
                             obszar.append((nr, nk))
+                            w_obszarze.add((nr, nk))
 
-                sprawdzone += obszar
+                sprawdzone |= w_obszarze
 
                 for r, k in obszar:
                     if self.plansza[r][k] == Tile.BLACK:

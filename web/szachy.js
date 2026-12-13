@@ -159,13 +159,17 @@ async function poRuchu(skad, dokad, info) {
 }
 
 async function petla() {
-  while (true) {
+  while (!wyszedlem) {
     try {
       const nowy = await zapytanie(API + "?wersja=" + wersja);
       if (nowy.wersja !== wersja) {
         rysuj(nowy);
       }
     } catch (blad) {
+      if (graUsunieta(blad, statusEl, "lobby.html?gra=szachy")) {
+        document.getElementById("przyciski-gry").hidden = true;
+        return;
+      }
       statusEl.textContent = blad.message;
       await new Promise((r) => setTimeout(r, 2000));
     }
@@ -174,15 +178,24 @@ async function petla() {
 
 document.getElementById("poddaj").onclick = async () => {
   if (confirm("Na pewno się poddać?")) {
-    rysuj((await zapytanie(API + "/poddaj", {})).stan);
+    try {
+      rysuj((await zapytanie(API + "/poddaj", {})).stan);
+    } catch (blad) {
+      statusEl.textContent = blad.message;
+    }
   }
 };
 
 remisEl.onclick = async () => {
-  rysuj((await zapytanie(API + "/remis", {})).stan);
+  try {
+    rysuj((await zapytanie(API + "/remis", {})).stan);
+  } catch (blad) {
+    statusEl.textContent = blad.message;
+  }
 };
 
-document.getElementById("lobby").onclick = () => (location.href = "lobby.html?gra=szachy");
+document.getElementById("lobby").onclick = przyciskWyjscia(API, "lobby.html?gra=szachy", () => stan && stan.ja && stan.status === "trwa");
+wyjdzPrzyZamknieciu(API);
 
 setInterval(pokazZegary, 100);
 petla();

@@ -4,6 +4,7 @@ class Pokoj:
         self.gra = gra
         self.czarny = czarny  
         self.bialy = None
+        self.wersja = 0  # rośnie przy każdej zmianie, do long-polla
 
     def status(self):
         if self.bialy is None:

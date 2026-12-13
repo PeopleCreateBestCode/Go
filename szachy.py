@@ -96,15 +96,15 @@ class Partia:
         koniec = self.plansza.outcome(claim_draw=True)
         if koniec is not None:
             if koniec.termination == chess.Termination.CHECKMATE:
-                self.koniec("Mat Wygrywają " + ("białe" if koniec.winner == chess.WHITE else "czarne"))
+                self.koniec("Mat! Wygrywają " + ("białe" if koniec.winner == chess.WHITE else "czarne"))
             elif koniec.termination == chess.Termination.STALEMATE:
                 self.koniec("Pat")
             elif koniec.termination == chess.Termination.INSUFFICIENT_MATERIAL:
                 self.koniec("Za mało figur - remis")
             elif koniec.termination in (chess.Termination.THREEFOLD_REPETITION, chess.Termination.FIVEFOLD_REPETITION):
-                self.koniec("remis przez powtorzenie")
+                self.koniec("Remis przez powtórzenie pozycji")
             else:
-                self.koniec("50 move rule")
+                self.koniec("Remis - zasada 50 ruchów")
 
         return True
 

@@ -13,9 +13,12 @@ def parse_position_from_sgf(rozmiar: int, sgf: str):
     for i in range(rozmiar + 1):
         translator[alfabet[i]] = i
         
-    print(translator)
-    
     for i in pozycje:
+        i = i.strip().rstrip(")")
+        # pomijamy pasy ("B[]") i śmieci, zamiast wywalać się na nich
+        if len(i) < 5 or i[0] not in "BW" or i[2] not in translator or i[3] not in translator:
+            continue
+
         tile = Tile.BLACK if i[0] == "B" else Tile.WHITE
         
         kolumna = translator[i[2]]

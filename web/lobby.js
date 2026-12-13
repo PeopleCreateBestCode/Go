@@ -10,7 +10,13 @@ document.getElementById("tytul").textContent = szachy ? "Szachy" : "Go";
 document.getElementById("wybor-czasu").hidden = !szachy;
 
 async function odswiezListe() {
-  const dane = await zapytanie(API);
+  let dane;
+  try {
+    dane = await zapytanie(API);
+  } catch (blad) {
+    bladEl.textContent = blad.message;
+    return;
+  }
 
   lista.innerHTML = "";
 
@@ -37,7 +43,7 @@ async function dolacz(id) {
     await zapytanie(API + "/" + id + "/dolacz", {});
     location.href = STRONA_GRY + "?id=" + id;
   } catch (blad) {
-    bladEl.textContent = blad.message;
+    pokazBlad(bladEl, blad);
   }
 }
 
@@ -48,8 +54,12 @@ document.getElementById("utworz").onclick = async () => {
     dane = { minuty: Number(minuty), dodatek: Number(dodatek) };
   }
 
-  const odp = await zapytanie(API, dane);
-  location.href = STRONA_GRY + "?id=" + odp.id;
+  try {
+    const odp = await zapytanie(API, dane);
+    location.href = STRONA_GRY + "?id=" + odp.id;
+  } catch (blad) {
+    pokazBlad(bladEl, blad);
+  }
 };
 
 document.getElementById("menu").onclick = () => (location.href = "menu.html");

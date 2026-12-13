@@ -14,6 +14,7 @@ const muzykaEl = document.getElementById("muzyka");
 const CZARNY_KAMIEN_IKONA = ikonaEl.href;
 
 let stan = null;
+let wersja = -1;
 let pola = [];
 let masha = false;
 
@@ -54,6 +55,7 @@ function rysuj(nowy) {
   }
 
   stan = nowy;
+  wersja = nowy.wersja;
 
   for (let y = 0; y < stan.rozmiar; y++) {
     for (let x = 0; x < stan.rozmiar; x++) {
@@ -126,19 +128,24 @@ function pasuj() {
   }
 }
 
-// co sekundę pobieramy stan żeby zobaczyć ruch przeciwnika
-async function odswiez() {
-  try {
-    const nowy = await zapytanie(API);
+// long-poll: serwer odpowiada dopiero, jak coś się zmieni (albo po 25 s)
+async function petla() {
+  while (!wyszedlem) {
+    try {
+      const nowy = await zapytanie(API + "?wersja=" + wersja);
+      if (nowy.wersja === wersja) continue; // nic nowego albo już narysowane po naszym ruchu
 
-    // przeciwnik się ruszył
-    if (stan && stan.ja && nowy.faza === "gra" && stan.tura !== stan.ja && nowy.tura === stan.ja) {
-      zagraj(stan.ja === "czarne" ? "biale" : "czarne");
+      // przeciwnik się ruszył
+      if (stan && stan.ja && nowy.faza === "gra" && stan.tura !== stan.ja && nowy.tura === stan.ja) {
+        zagraj(stan.ja === "czarne" ? "biale" : "czarne");
+      }
+
+      rysuj(nowy);
+    } catch (blad) {
+      if (graUsunieta(blad, turaEl, "lobby.html?gra=go")) return;
+      turaEl.textContent = blad.message;
+      await new Promise((r) => setTimeout(r, 2000));
     }
-
-    rysuj(nowy);
-  } catch (blad) {
-    turaEl.textContent = blad.message;
   }
 }
 
@@ -160,7 +167,8 @@ function przelaczMashe() {
 pasEl.onclick = pasuj;
 document.getElementById("akceptuj").onclick = () => akcja(API + "/akceptuj", {});
 document.getElementById("wznow").onclick = () => akcja(API + "/wznow", {});
-document.getElementById("lobby").onclick = () => (location.href = "lobby.html?gra=go");
+document.getElementById("lobby").onclick = przyciskWyjscia(API, "lobby.html?gra=go", () => stan && stan.ja && stan.status !== "czeka" && stan.status !== "koniec");
+wyjdzPrzyZamknieciu(API);
 document.getElementById("masha").onclick = przelaczMashe;
 
 document.addEventListener("keydown", (e) => {
@@ -170,5 +178,4 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-odswiez();
-setInterval(odswiez, 1000);
+petla();

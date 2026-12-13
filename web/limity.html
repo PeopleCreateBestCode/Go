@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Moje limity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="okno szerokie">
+    <h1>Moje limity</h1>
+    <p style="font-size: 15px; font-weight: normal">
+      Każda akcja ma limit na jakiś czas. Jak go wyczerpiesz, możesz poprosić admina
+      o dodatkowe requesty — zużywają się dopiero, kiedy skończy się normalny limit.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Akcja</th><th>Zużyte</th><th>Dodatkowe od admina</th><th></th></tr>
+      </thead>
+      <tbody id="limity"></tbody>
+    </table>
+
+    <h2>Moje prośby</h2>
+    <table>
+      <thead>
+        <tr><th>Akcja</th><th>O ile</th><th>Powód</th><th>Status</th></tr>
+      </thead>
+      <tbody id="prosby"></tbody>
+    </table>
+
+    <p><button onclick="location.href='menu.html'">Menu</button></p>
+  </div>
+
+  <script src="wspolne.js"></script>
+  <script src="limity.js"></script>
+</body>
+</html>

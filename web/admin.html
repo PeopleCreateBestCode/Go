@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Panel admina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="okno" id="logowanie" hidden>
+    <h1>Panel admina</h1>
+    <form id="formularz">
+      <p>Hasło:</p>
+      <input id="haslo" type="password" autocomplete="current-password">
+      <button>Zaloguj</button>
+    </form>
+    <p id="blad-logowania" class="blad"></p>
+  </div>
+
+  <div class="okno szerokie" id="panel" hidden>
+    <h1>Panel admina</h1>
+    <p>
+      <button id="odswiez">Odśwież</button>
+      <button id="wyloguj">Wyloguj z panelu</button>
+    </p>
+    <p id="blad" class="blad"></p>
+
+    <div class="statystyki" id="statystyki"></div>
+
+    <h2>Prośby o dodatkowe requesty</h2>
+    <table>
+      <thead>
+        <tr><th>Gracz</th><th>Akcja</th><th>O ile</th><th>Powód</th><th>Kiedy</th><th>Decyzja</th></tr>
+      </thead>
+      <tbody id="prosby"></tbody>
+    </table>
+
+    <h2>Limity</h2>
+    <table>
+      <thead>
+        <tr><th>Akcja</th><th>Ile</th><th>Na ile sekund</th><th></th></tr>
+      </thead>
+      <tbody id="limity"></tbody>
+    </table>
+
+    <h2>Gracze</h2>
+    <table>
+      <thead>
+        <tr><th>Nazwa</th><th>IP</th><th>Ostatnio</th><th>Dodatkowe requesty</th><th>Daj requesty</th><th>Blokada</th></tr>
+      </thead>
+      <tbody id="gracze"></tbody>
+    </table>
+
+    <h2>Gry Go</h2>
+    <table>
+      <thead><tr><th>Id</th><th>Czarne</th><th>Białe</th><th>Status</th><th></th></tr></thead>
+      <tbody id="gry-go"></tbody>
+    </table>
+
+    <h2>Partie szachów</h2>
+    <table>
+      <thead><tr><th>Id</th><th>Białe</th><th>Czarne</th><th>Status</th><th></th></tr></thead>
+      <tbody id="gry-szachy"></tbody>
+    </table>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

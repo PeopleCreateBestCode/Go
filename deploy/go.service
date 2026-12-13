@@ -6,9 +6,11 @@ After=network.target
 User=gra
 WorkingDirectory=/opt/gra
 # tam jest SECRET_KEY=... (tworzy sie go raz na serwerze, nie trzymamy go w repo)
+# i ADMIN_HASLO=... (haslo do /web/admin.html; bez niego panel admina jest wylaczony)
 EnvironmentFile=/etc/gra.env
 # workers musi byc 1, bo gry sa trzymane w pamieci
-ExecStart=/opt/gra/.venv/bin/gunicorn --workers 1 --threads 50 --bind 127.0.0.1:8000 app:app
+# kazdy gracz w grze trzyma jeden watek (long-poll), wiec watkow musi byc wiecej niz graczy
+ExecStart=/opt/gra/.venv/bin/gunicorn --workers 1 --threads 200 --bind 127.0.0.1:8000 app:app
 Restart=always
 
 [Install]

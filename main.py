@@ -43,4 +43,6 @@ def main():
         webbrowser.open("http://127.0.0.1:8000/")
         app.run(port=8000)
 
-main()
+
+if __name__ == "__main__":  # żeby samo zaimportowanie main.py nie odpalało gry
+    main()
